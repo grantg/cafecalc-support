@@ -44,7 +44,7 @@
       text-align: center;
     }
 
-    header img {
+    .logo {
       width: 120px;
       height: 120px;
       border-radius: 26px;
@@ -63,6 +63,11 @@
       color: var(--muted);
       max-width: 420px;
       line-height: 1.6;
+    }
+
+    .app-store-badge {
+      height: 48px;
+      width: auto;
     }
 
     main {
@@ -190,9 +195,12 @@
 <body>
 
   <header>
-    <img src="logo.png" alt="CafeCalc App Icon" />
+    <img class="logo" src="logo.png" alt="CafeCalc App Icon" />
     <h1>CafeCalc</h1>
     <p>The coffee ratio calculator for precise, repeatable brews — with custom recipes and brew logging built in.</p>
+    <a href="https://apps.apple.com/us/app/cafecalc/id6767963939" target="_blank" rel="noopener noreferrer">
+      <img class="app-store-badge" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" />
+    </a>
   </header>
 
   <main>
