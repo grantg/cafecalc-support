@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="icon" href="favicon.png" type="image/x-icon">
+  <meta name="description" content="CafeCalc is a coffee ratio calculator for iPhone and iPad. Version 2 adds guided brewing, iPhone Duo layouts, iCloud sync and a bigger CafeCalc Pro." />
   <title>CafeCalc - Get the Best Brew!</title>
   <style>
     :root {
@@ -72,10 +73,10 @@
 
     main {
       width: 100%;
-      max-width: 640px;
+      max-width: 960px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 72px;
     }
 
     .card {
@@ -86,7 +87,7 @@
       box-shadow: 0 2px 12px rgba(74, 46, 26, 0.07);
     }
 
-    .card h2 {
+    div.card h2 {
       font-size: 1.1rem;
       font-weight: 600;
       color: var(--brown);
@@ -184,6 +185,165 @@
       text-decoration: underline;
     }
 
+    /* Version 2 sections */
+    section h2 {
+      font-size: 1.7rem;
+      letter-spacing: -0.3px;
+      line-height: 1.25;
+      color: var(--brown);
+      margin-bottom: 12px;
+      text-wrap: balance;
+    }
+
+    section h3 {
+      font-size: 1.1rem;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+
+    section p {
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    section .features-list {
+      margin-top: 18px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 260px;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .split.flip {
+      grid-template-columns: 260px minmax(0, 1fr);
+    }
+
+    .split.flip .shot {
+      order: -1;
+    }
+
+    .intro {
+      max-width: 620px;
+    }
+
+    .shot-pair,
+    .support {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .support {
+      margin-top: 0;
+      align-items: stretch;
+    }
+
+    .shot-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+      margin-top: 28px;
+    }
+
+    .shot-trio h3 {
+      margin-top: 20px;
+    }
+
+    figcaption {
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    /* Works on both the placeholder <div> and the final <img> */
+    .shot {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 28px;
+      box-shadow: 0 8px 32px rgba(74, 46, 26, 0.14);
+    }
+
+    .shot.wide {
+      border-radius: 18px;
+    }
+
+    /* Placeholders only: delete once every screenshot is in */
+    div.shot {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1320 / 2868;
+      padding: 20px;
+      background: #eee4d5;
+      border: 2px dashed var(--accent);
+      box-shadow: none;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.5;
+      text-align: center;
+    }
+
+    div.shot.wide {
+      aspect-ratio: 4 / 3;
+    }
+
+    .compare {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 0.97rem;
+    }
+
+    .compare th,
+    .compare td {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .compare thead th {
+      color: var(--brown);
+    }
+
+    .compare th:first-child {
+      text-align: left;
+    }
+
+    .compare tbody th {
+      font-weight: 400;
+      color: var(--text);
+    }
+
+    .compare th:not(:first-child) {
+      width: 22%;
+    }
+
+    .note {
+      font-size: 0.88rem;
+      margin-top: 14px;
+    }
+
+    @media (max-width: 760px) {
+      main { gap: 56px; }
+      .split, .split.flip, .shot-pair, .shot-trio, .support {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .split, .split.flip { gap: 28px; }
+      .split.flip .shot { order: 0; }
+      .split .shot, .shot-trio .shot { max-width: 260px; margin: 0 auto; }
+      .compare th, .compare td { padding: 12px 10px; }
+    }
+
     @media (max-width: 480px) {
       header h1 { font-size: 1.8rem; }
       .card { padding: 22px 20px; }
@@ -197,7 +357,7 @@
   <header>
     <img class="logo" src="logo.png" alt="CafeCalc App Icon" />
     <h1>CafeCalc</h1>
-    <p>The coffee ratio calculator for precise, repeatable brews — with custom recipes and brew logging built in.</p>
+    <p>The coffee ratio calculator for precise, repeatable brews, now with step-by-step guided brewing.</p>
     <a href="https://apps.apple.com/us/app/cafecalc/id6767963939" target="_blank" rel="noopener noreferrer">
       <img class="app-store-badge" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" />
     </a>
@@ -205,17 +365,115 @@
 
   <main>
 
-    <div class="card">
-      <h2><span class="icon">✦</span> Features</h2>
-      <ul class="features-list">
-        <li>Instant coffee-to-water ratio calculator for any brew size</li>
-        <li>Support for all common brew methods (pour over, French press, espresso, and more)</li>
-        <li>Create and save custom brewing recipes with your preferred ratios and parameters</li>
-        <li>Log your brews and rate each cup to track what works best</li>
-        <li>Clean, minimal interface designed for the kitchen counter</li>
-      </ul>
-    </div>
+    <section class="split">
+      <div>
+        <h2>New in version 2</h2>
+        <p>CafeCalc's biggest update yet takes you from the ratio to the finished cup.</p>
+        <ul class="features-list">
+          <li>Brew Mode, with a big timer and a step-by-step pour guide</li>
+          <li>Layouts made for iPhone Duo and iPad</li>
+          <li>iCloud sync across your devices</li>
+          <li>CafeBot, coffee bag scanning and guided custom recipes in CafeCalc Pro</li>
+          <li>Home screen sections for pinned methods and custom recipes</li>
+        </ul>
+      </div>
+      <!-- SCREENSHOT: replace the div below with
+           <img class="shot" src="screenshots/home.png" alt="CafeCalc home screen with pinned brew methods" /> -->
+      <div class="shot">iPhone screenshot:<br />home screen</div>
+    </section>
 
+    <section class="split flip">
+      <div>
+        <h2>Follow every pour in Brew Mode</h2>
+        <p>Start a brew and the timer fills the screen, with each step shown when you need it.</p>
+        <ul class="features-list">
+          <li>Guided bloom, pour targets and countdowns for pour-over and other manual methods</li>
+          <li>Steps without a set time wait until you tap Next</li>
+          <li>Leave mid-brew and a floating timer keeps going</li>
+        </ul>
+      </div>
+      <!-- SCREENSHOT: replace the div below with
+           <img class="shot" src="screenshots/brew-mode.png" alt="Brew Mode showing the timer and current pour step" /> -->
+      <div class="shot">iPhone screenshot:<br />Brew Mode</div>
+    </section>
+
+    <section>
+      <div class="intro">
+        <h2>Made for iPhone Duo, great on iPad</h2>
+        <p>Fold it, stand it on the counter or open it flat. CafeCalc rearranges itself to fit.</p>
+      </div>
+      <div class="shot-pair">
+        <figure>
+          <!-- SCREENSHOT: replace the div below with
+           <img class="shot wide" src="screenshots/duo-tabletop.png" alt="CafeCalc in tabletop mode on a half-folded iPhone Duo" /> -->
+      <div class="shot wide">iPhone Duo screenshot:<br />tabletop mode</div>
+          <figcaption><strong>Tabletop mode.</strong> Water amount and timer on the top half, controls on the bottom.</figcaption>
+        </figure>
+        <figure>
+          <!-- SCREENSHOT: replace the div below with
+           <img class="shot wide" src="screenshots/two-pane.png" alt="Brew methods and calculator side by side" /> -->
+      <div class="shot wide">iPhone Duo or iPad screenshot:<br />two-pane layout</div>
+          <figcaption><strong>Two panes.</strong> Methods on one side and the calculator on the other, on an unfolded Duo or an iPad in landscape.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>In sync with iCloud</h2>
+      <p>Your pins and preferences follow you to each of your devices. With CafeCalc Pro, so do your brew logs and photos, custom recipes, saved coffees and CafeBot chats. You can turn sync on or off in Settings.</p>
+    </section>
+
+    <section>
+      <div class="intro">
+        <h2>Go further with CafeCalc Pro</h2>
+        <p>Keep track of what you brew, build your own recipes and get help along the way.</p>
+      </div>
+      <div class="shot-trio">
+        <div>
+          <!-- SCREENSHOT: replace the div below with
+           <img class="shot" src="screenshots/cafebot.png" alt="A CafeBot conversation about a recipe" /> -->
+      <div class="shot">iPhone screenshot:<br />CafeBot</div>
+          <h3>CafeBot</h3>
+          <p>Ask about recipes, ratios or a brew in your logbook, or have it draft a recipe for you to edit. It runs privately on your device.</p>
+        </div>
+        <div>
+          <!-- SCREENSHOT: replace the div below with
+           <img class="shot" src="screenshots/logbook.png" alt="The CafeCalc Logbook with recent brews" /> -->
+      <div class="shot">iPhone screenshot:<br />Logbook</div>
+          <h3>Logbook</h3>
+          <p>Scan a coffee bag to fill in its details, add tasting notes, see how long each step took and share a brew as an image card.</p>
+        </div>
+        <div>
+          <!-- SCREENSHOT: replace the div below with
+           <img class="shot" src="screenshots/custom-recipe.png" alt="Editing the steps of a custom recipe" /> -->
+      <div class="shot">iPhone screenshot:<br />custom recipe steps</div>
+          <h3>Custom recipes</h3>
+          <p>Start from a template, add up to 10 brew steps and follow your own recipe in Brew Mode.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Free and Pro</h2>
+      <table class="compare">
+        <thead>
+          <tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Ratio calculator for all common brew methods</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">Brew Mode</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">iPhone Duo and iPad layouts</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">iCloud sync for pins and preferences</th><td>Yes</td><td>Yes</td></tr>
+          <tr><th scope="row">CafeBot assistant</th><td>No</td><td>Yes</td></tr>
+          <tr><th scope="row">Logbook and coffee bag scanning</th><td>No</td><td>Yes</td></tr>
+          <tr><th scope="row">Custom recipes with guided steps</th><td>No</td><td>Yes</td></tr>
+          <tr><th scope="row">iCloud sync for logs, recipes, coffees and chats</th><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+      <p class="note">CafeCalc is free to download. CafeCalc Pro is a $5.99 in-app purchase in the US; prices vary by region. Requires iOS or iPadOS 26.4 or later.</p>
+    </section>
+
+    <section class="support" aria-label="Support">
     <div class="card">
       <h2><span class="icon">✉</span> Get Support</h2>
       <p>Having trouble with CafeCalc? Reach out and we'll get back to you as soon as possible.</p>
@@ -227,13 +485,14 @@
       <p>Found something broken? Please include your device model, iOS version, and steps to reproduce the issue. Your feedback helps make CafeCalc better for everyone.</p>
       <a class="btn btn-outline" href="mailto:feedback@cafecalc.app">Report a Bug</a>
     </div>
+    </section>
 
   </main>
 
   <footer>
     <p>&copy; 2026 Grant Guarino &mdash; CafeCalc</p>
     <p>
-      <a href="mailto:upport@cafecalc.app">support@cafecalc.app</a>
+      <a href="mailto:support@cafecalc.app">support@cafecalc.app</a>
       &nbsp;&middot;&nbsp;
       <a href="https://grantg.github.io/cafecalc-support/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
     </p>
