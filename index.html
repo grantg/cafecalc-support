@@ -243,6 +243,11 @@
       align-items: stretch;
     }
 
+    /* Column widths follow the image shapes so both sit at the same height */
+    .shot-pair {
+      grid-template-columns: 1407fr 2843fr;
+    }
+
     .shot-trio {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -288,10 +293,6 @@
       font-size: 0.9rem;
       line-height: 1.5;
       text-align: center;
-    }
-
-    div.shot.wide {
-      aspect-ratio: 4 / 3;
     }
 
     .compare {
@@ -404,15 +405,11 @@
       </div>
       <div class="shot-pair">
         <figure>
-          <!-- SCREENSHOT: replace the div below with
-           <img class="shot wide" src="screenshots/duo-tabletop.png" alt="CafeCalc in tabletop mode on a half-folded iPhone Duo" /> -->
-      <div class="shot wide">iPhone Duo screenshot:<br />tabletop mode</div>
+          <img class="shot wide" src="screenshots/duo-tabletop.png" width="1000" height="1422" loading="lazy" alt="CafeCalc in tabletop mode on iPhone Duo, with the timer and 640 ml of water above the brewing controls" />
           <figcaption><strong>Tabletop mode.</strong> Water amount and timer on the top half, controls on the bottom.</figcaption>
         </figure>
         <figure>
-          <!-- SCREENSHOT: replace the div below with
-           <img class="shot wide" src="screenshots/two-pane.png" alt="Brew methods and calculator side by side" /> -->
-      <div class="shot wide">iPhone Duo or iPad screenshot:<br />two-pane layout</div>
+          <img class="shot wide" src="screenshots/two-pane.png" width="1400" height="985" loading="lazy" alt="CafeCalc on an unfolded iPhone Duo, with brew methods on the left and the calculator on the right" />
           <figcaption><strong>Two panes.</strong> Methods on one side and the calculator on the other, on an unfolded Duo or an iPad in landscape.</figcaption>
         </figure>
       </div>
