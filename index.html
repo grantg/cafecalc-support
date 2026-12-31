@@ -267,7 +267,7 @@
       margin-top: 12px;
     }
 
-    /* Works on both the placeholder <div> and the final <img> */
+    /* App screenshots */
     .shot {
       display: block;
       width: 100%;
@@ -279,22 +279,6 @@
 
     .shot.wide {
       border-radius: 18px;
-    }
-
-    /* Placeholders only: delete once every screenshot is in */
-    div.shot {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      aspect-ratio: 1320 / 2868;
-      padding: 20px;
-      background: #eee4d5;
-      border: 2px dashed var(--accent);
-      box-shadow: none;
-      color: var(--muted);
-      font-size: 0.9rem;
-      line-height: 1.5;
-      text-align: center;
     }
 
     .compare {
@@ -377,10 +361,10 @@
           <li>Layouts made for iPhone Duo and iPad</li>
           <li>iCloud sync across your devices</li>
           <li>CafeBot, coffee bag scanning and guided custom recipes in CafeCalc Pro</li>
-          <li>Home screen sections for pinned methods and custom recipes</li>
+          <li>Pin your favorite brew methods to the top of the home screen</li>
         </ul>
       </div>
-      <img class="shot" src="screenshots/home.webp" width="920" height="2000" loading="lazy" alt="CafeCalc home screen on iPhone, showing 40 ml of water for 20 g of ground coffee as espresso" />
+      <img class="shot" src="screenshots/home.webp" width="920" height="2000" loading="lazy" alt="CafeCalc home screen on iPhone, showing 320 ml of water for a pour over with 20 g of ground coffee" />
     </section>
 
     <section class="split flip">
@@ -393,7 +377,7 @@
           <li>Leave mid-brew and a floating timer keeps going</li>
         </ul>
       </div>
-      <img class="shot wide" src="screenshots/brew-mode.webp" width="2000" height="920" loading="lazy" alt="Brew Mode on iPhone in landscape, with the timer and shot guide on the left and dose controls on the right" />
+      <img class="shot wide" src="screenshots/brew-mode.webp" width="2000" height="920" loading="lazy" alt="Brew Mode on iPhone in landscape, ready to start a pour over, with bloom and pour targets on the left and dose controls on the right" />
     </section>
 
     <section>
@@ -430,16 +414,14 @@
           <p>Ask about recipes, ratios or a brew in your logbook, or have it draft a recipe for you to edit. It runs privately on your device.</p>
         </div>
         <div>
-          <img class="shot" src="screenshots/logbook.webp" width="920" height="2000" loading="lazy" alt="The CafeCalc Logbook, listing two espresso brews with photos, ratings and coffee details" />
+          <img class="shot" src="screenshots/logbook.webp" width="920" height="2000" loading="lazy" alt="The CafeCalc Logbook, listing espresso brews with photos, ratings and coffee details" />
           <h3>Logbook</h3>
           <p>Scan a coffee bag to fill in its details, add tasting notes, see how long each step took and share a brew as an image card.</p>
         </div>
         <div>
-          <!-- SCREENSHOT: replace the div below with
-           <img class="shot" src="screenshots/custom-recipe.png" alt="Editing the steps of a custom recipe" /> -->
-      <div class="shot">iPhone screenshot:<br />custom recipe steps</div>
+          <img class="shot" src="screenshots/custom-recipe.webp" width="920" height="2000" loading="lazy" alt="Creating an iced recipe in CafeCalc, with a name, icon, category and separate water and ice ratios" />
           <h3>Custom recipes</h3>
-          <p>Start from a template, add up to 10 brew steps and follow your own recipe in Brew Mode.</p>
+          <p>Start from a template or set your own ratios, then add up to 10 brew steps to follow in Brew Mode.</p>
         </div>
       </div>
     </section>
