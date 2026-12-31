@@ -217,8 +217,9 @@
       align-items: center;
     }
 
+    /* Wide first column for the landscape Brew Mode screenshot */
     .split.flip {
-      grid-template-columns: 260px minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     }
 
     .split.flip .shot {
@@ -272,7 +273,8 @@
       width: 100%;
       height: auto;
       border-radius: 28px;
-      box-shadow: 0 8px 32px rgba(74, 46, 26, 0.14);
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 32px rgba(74, 46, 26, 0.18);
     }
 
     .shot.wide {
@@ -341,7 +343,7 @@
       }
       .split, .split.flip { gap: 28px; }
       .split.flip .shot { order: 0; }
-      .split .shot, .shot-trio .shot { max-width: 260px; margin: 0 auto; }
+      .split .shot:not(.wide), .shot-trio .shot { max-width: 260px; margin: 0 auto; }
       .compare th, .compare td { padding: 12px 10px; }
     }
 
@@ -378,9 +380,7 @@
           <li>Home screen sections for pinned methods and custom recipes</li>
         </ul>
       </div>
-      <!-- SCREENSHOT: replace the div below with
-           <img class="shot" src="screenshots/home.png" alt="CafeCalc home screen with pinned brew methods" /> -->
-      <div class="shot">iPhone screenshot:<br />home screen</div>
+      <img class="shot" src="screenshots/home.webp" width="920" height="2000" loading="lazy" alt="CafeCalc home screen on iPhone, showing 40 ml of water for 20 g of ground coffee as espresso" />
     </section>
 
     <section class="split flip">
@@ -393,9 +393,7 @@
           <li>Leave mid-brew and a floating timer keeps going</li>
         </ul>
       </div>
-      <!-- SCREENSHOT: replace the div below with
-           <img class="shot" src="screenshots/brew-mode.png" alt="Brew Mode showing the timer and current pour step" /> -->
-      <div class="shot">iPhone screenshot:<br />Brew Mode</div>
+      <img class="shot wide" src="screenshots/brew-mode.webp" width="2000" height="920" loading="lazy" alt="Brew Mode on iPhone in landscape, with the timer and shot guide on the left and dose controls on the right" />
     </section>
 
     <section>
@@ -427,16 +425,12 @@
       </div>
       <div class="shot-trio">
         <div>
-          <!-- SCREENSHOT: replace the div below with
-           <img class="shot" src="screenshots/cafebot.png" alt="A CafeBot conversation about a recipe" /> -->
-      <div class="shot">iPhone screenshot:<br />CafeBot</div>
+          <img class="shot" src="screenshots/cafebot.webp" width="920" height="2000" loading="lazy" alt="CafeBot answering a request for a 20 g V60 recipe with five brew steps" />
           <h3>CafeBot</h3>
           <p>Ask about recipes, ratios or a brew in your logbook, or have it draft a recipe for you to edit. It runs privately on your device.</p>
         </div>
         <div>
-          <!-- SCREENSHOT: replace the div below with
-           <img class="shot" src="screenshots/logbook.png" alt="The CafeCalc Logbook with recent brews" /> -->
-      <div class="shot">iPhone screenshot:<br />Logbook</div>
+          <img class="shot" src="screenshots/logbook.webp" width="920" height="2000" loading="lazy" alt="The CafeCalc Logbook, listing two espresso brews with photos, ratings and coffee details" />
           <h3>Logbook</h3>
           <p>Scan a coffee bag to fill in its details, add tasting notes, see how long each step took and share a brew as an image card.</p>
         </div>
