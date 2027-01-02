@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "cafecalc-support",
+  "compatibility_date": "2026-12-01",
+  // Static site only: files are served from the repo root, minus .assetsignore
+  "assets": {
+    "directory": "."
+  },
+  // Temporary workers.dev address and a preview link for each branch
+  "workers_dev": true,
+  "preview_urls": true
+}

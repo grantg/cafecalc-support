@@ -1,0 +1,7 @@
+# Files that should not be published to Cloudflare
+.*
+**/.DS_Store
+CNAME
+README.md
+wrangler.jsonc
+node_modules
